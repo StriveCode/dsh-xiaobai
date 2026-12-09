@@ -1,0 +1,59 @@
+{
+  "name": "dsh-xiaobai",
+  "version": "0.1.0",
+  "description": "小白模式：让 DeepSeek Harness 把话说到不懂技术的人也听得懂。Plain-language mode for DeepSeek Harness, with a no-model jargon score.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "plain-language",
+    "xiaobai",
+    "小白",
+    "大白话",
+    "skill"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./check": "./lib/check.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "xiaobai": "bin/xiaobai.js"
+  },
+  "icon": "./assets/icon.png",
+  "files": [
+    "lib",
+    "bin",
+    "skills",
+    "assets/icon.png",
+    "docs/demo.png",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.2.1-rc.2 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/StriveCode/dsh-xiaobai.git"
+  },
+  "homepage": "https://github.com/StriveCode/dsh-xiaobai#readme",
+  "bugs": {
+    "url": "https://github.com/StriveCode/dsh-xiaobai/issues"
+  }
+}

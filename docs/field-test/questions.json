@@ -1,0 +1,8 @@
+{
+  "t1": "这个文件夹里的 算账.py 一运行就出错，帮我修好，再告诉我是怎么回事。",
+  "t2": "我的网站今天突然打不开了，页面上写着 502 Bad Gateway。这是怎么回事？我该怎么办？",
+  "t3": "这个文件夹是之前请人给我的奶茶店做的会员积分程序，我完全看不懂。帮我看看它是干什么的，有没有什么要担心的问题。",
+  "t4": "我照着网上的教程装东西，结果跳出下面这一堆，是什么意思？我该怎么办？\n\nnpm ERR! code EACCES\nnpm ERR! syscall mkdir\nnpm ERR! path /usr/local/lib/node_modules/typescript\nnpm ERR! errno -13\nnpm ERR! Error: EACCES: permission denied, mkdir '/usr/local/lib/node_modules/typescript'",
+  "t5": "我想做一个给顾客积分的小程序，帮我做的人问我数据库用 MySQL 还是 MongoDB，我完全不懂。我该怎么回他？",
+  "t6": "这个文件夹里有几个 txt 文件。帮我写个小工具，以后我一运行，就把这里所有 txt 文件的名字前面加上当天日期。做完告诉我你做了什么、我以后怎么用。"
+}

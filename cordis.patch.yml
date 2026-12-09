@@ -1,0 +1,5 @@
+# 小白模式：让 AI 用不懂技术的人也听得懂的话回答。
+# 想改设置，把下面这一段抄到你自己的 cordis.patch.yml 里再改（见 README「设置」一节）。
+- insert:
+    - id: xiaobai
+      name: 'dsh-xiaobai'

@@ -1,0 +1,618 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小白模式 · 实测对比</title><style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--muted:#6b6a65;--line:#e4e2da;--bad:#b3401f;--good:#1f7a4d;--mid:#8a6410;--badbg:#fbeee9}
+@media (prefers-color-scheme:dark){:root{--bg:#171715;--card:#21211e;--ink:#ecebe6;--muted:#a3a29b;--line:#35342f;--bad:#f0805c;--good:#5fc48e;--mid:#d9b25a;--badbg:#43231a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1400px;margin:0 auto;padding:36px 28px 60px}h1{font-size:30px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 22px;max-width:70em}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1000px;margin-bottom:22px}@media (max-width:800px){.tiles{grid-template-columns:1fr}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.tile .k{font-size:13px;color:var(--muted)}.tile .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}.tile .v small{font-size:14px;font-weight:500;color:var(--muted)}
+table{border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;width:100%;max-width:1000px}
+th,td{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--muted);font-weight:500}tr:last-child td{border-bottom:0}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.good{--c:var(--good)}.mid{--c:var(--mid)}.bad{--c:var(--bad)}
+section{margin-top:40px}h2{font-size:17px;font-weight:600;margin:0 0 12px;line-height:1.6}h2 span{display:inline-block;font-size:13px;color:var(--muted);font-weight:500;margin-right:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}@media (max-width:900px){.grid{grid-template-columns:1fr}}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:0}
+article header{padding:14px 18px 12px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.num{font-size:30px;font-weight:700;line-height:1;color:var(--c);font-variant-numeric:tabular-nums;margin-left:6px}.of{color:var(--muted);font-size:14px}.meta{flex-basis:100%;color:var(--muted);font-size:13px}
+pre{margin:0;padding:16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-height:640px;overflow:auto}
+mark{background:var(--badbg);color:var(--bad);padding:0 3px;border-radius:3px}.note{color:var(--muted);font-size:14px;margin-top:14px;max-width:70em}
+</style></head><body><main>
+<h1>小白模式 · 实测对比</h1>
+<p class="sub">6 个技术类问题，同一个模型，没装插件和装了插件各问 2 次。下面的回答都是模型的原文，没有改动。红色是「看不懂指数」认为没解释的行话和英文代号。</p>
+<div class="tiles">
+<div class="tile"><div class="k">看不懂指数（越低越好懂）</div><div class="v">79 → 17 <small>/ 100</small></div></div>
+<div class="tile"><div class="k">外行读者打的好懂程度</div><div class="v">1.9 → 3.2 <small>/ 5</small></div></div>
+<div class="tile"><div class="k">外行读者卡住的词（每个回答）</div><div class="v">42 → 20 <small>个</small></div></div>
+</div>
+<table><tr><th>#</th><th>问题</th><th class="n">指数 · 无插件</th><th class="n">指数 · 有插件</th><th class="n">好懂 · 无插件</th><th class="n">好懂 · 有插件</th></tr><tr><td>1</td><td>这个文件夹里的 算账.py 一运行就出错，帮我修好，再告诉我是怎么回事。</td><td class="n">100 / 100</td><td class="n">3 / 19</td><td class="n">2 / 2</td><td class="n">4 / 3</td></tr><tr><td>2</td><td>我的网站今天突然打不开了，页面上写着 502 Bad Gateway。这是怎么回事？我该怎么办？</td><td class="n">100 / 100</td><td class="n">19 / 4</td><td class="n">1 / 1</td><td class="n">2 / 4</td></tr><tr><td>3</td><td>这个文件夹是之前请人给我的奶茶店做的会员积分程序，我完全看不懂。帮我看看它是干什么的，有没有什么要担心的问题。</td><td class="n">58 / 76</td><td class="n">3 / 15</td><td class="n">2 / 2</td><td class="n">3 / 3</td></tr><tr><td>4</td><td>我照着网上的教程装东西，结果跳出下面这一堆，是什么意思？我该怎么办？</td><td class="n">100 / 100</td><td class="n">50 / 45</td><td class="n">1 / 2</td><td class="n">2 / 3</td></tr><tr><td>5</td><td>我想做一个给顾客积分的小程序，帮我做的人问我数据库用 MySQL 还是 MongoDB，我完全不懂。我该怎么回他？</td><td class="n">37 / 27</td><td class="n">11 / 0</td><td class="n">3 / 3</td><td class="n">4 / 3</td></tr><tr><td>6</td><td>这个文件夹里有几个 txt 文件。帮我写个小工具，以后我一运行，就把这里所有 txt 文件的名字前面加上当天日期。做完告诉我你做了什么、我以后怎么用。</td><td class="n">81 / 72</td><td class="n">13 / 21</td><td class="n">2 / 2</td><td class="n">3 / 4</td></tr></table>
+<p class="note">每格是两次的结果。「外行读者」是让同一个模型（不装插件）扮演一位不懂技术的店主来读回答、打 1–5 分并列出卡住的词；它数的词包含了转给技术人员的那段话，所以比指数更严。样本很小（每边 12 个回答），模型每次回答也不一样，这些数字只能说明方向，不能当精确结论。测试日期 2026-12-09，DeepSeek Harness 0.2.2-rc.5。</p>
+<section><h2><span>问题 1</span>这个文件夹里的 算账.py 一运行就出错，帮我修好，再告诉我是怎么回事。</h2><div class="grid">
+  <article class="bad"><header><b>无插件</b><span class="num">100</span><span class="of">/ 100 看不懂指数 · 基本看不懂</span>
+  <span class="meta">外行读者打分 2/5 · 卡住 31 个词 ·「钱数和对账我看明白了，可中间一大段跟天书一样，最后还让我敲什么 cd、python3，我压根不会弄，也不知道以后该点哪儿。」</span></header><pre>已经修好了，现在运行正常：
+
+```
+一共花了 2160.5 元
+平均每笔 432.1 元
+```
+
+（86.5 + 210 + 300 + 64 + 1500 = 2160.5，除以 5 笔 = 432.1，结果对得上。）
+
+## <mark>报错</mark>原因
+
+原来的<mark>报错</mark>是这样的：
+
+```
+TypeError: unsupported operand type(s) for +=: 'int' and 'str'
+```
+
+关键问题出在 `total()` 这一行：
+
+```<mark>python</mark>
+s = 0
+s += r["金额"]     # r["金额"] 是字符串 "86.5"，不是数字
+```
+
+`<mark>csv</mark>` 模块读文件时**不会自动识别数据类型**，读出来的每个格子都是字符串。所以 `r["金额"]` 实际是 `"86.5"` 这样的文本，而 `s` 是整数 `0`，<mark>Python</mark> 不允许把文本直接加到数字上，于是直接抛出 `TypeError`。这也是为什么 `load()` 本身没<mark>报错</mark>、一进入 `total()` 就失败。
+
+## 修改内容
+
+1. **核心修复**：新增 `amount()`，把金额文本用 `float()` 转成数字再累加；顺便去掉千分位逗号（`"1,234.5"` 也能算）。
+2. **`average()` 除零保护**：原来表里一条记录都没有时，`total/0` 会再报 `ZeroDivisionError`，现在返回 `0.0`。
+3. **读取更稳**：编码从 `utf-8` 改成 `utf-8-sig`，兼容 Excel 导出带 <mark>BOM</mark> 的 <mark>CSV</mark>；同时加上 `newline=""`（<mark>csv</mark> 官方推荐写法），并跳过空行、去掉单元格首尾空格。
+4. **金额写错时提示更清楚**：比如填了「十块」，会报 `金额不是数字：'十块'（用途：a）`，而不是让人摸不着头脑的 `could not convert string to float`。
+
+`账单.<mark>csv</mark>` 没有改动。另外提醒一句：<mark>脚本</mark>用的是相对路径 `"账单.<mark>csv</mark>"`，所以要在**这个文件夹里**运行（`cd` 进来再 `python3 算账.py`），否则会找不到文件。</pre></article>
+  <article class="good"><header><b>有插件</b><span class="num">3</span><span class="of">/ 100 看不懂指数 · 小白能看懂</span>
+  <span class="meta">外行读者打分 4/5 · 卡住 3 个词 ·「钱数对上了，毛病也说清了，就是有那么两三个词听着陌生，照着做应该没问题。」</span></header><pre>修好了。现在运行的结果是：5 笔账一共 **2160.50 元**，平均每笔 **432.10 元**。我照同样的账单手算了一遍，数字对得上。你的账单内容没有改动。
+
+问题出在金额的“身份”上。账单表格里的钱，程序读进来时仍然是文字，比如“86.5”，并不是能直接相加的数字。原来的写法直接拿这段文字去加，程序不知道该怎么加，就崩了。现在改成先把文字转成数字再算。
+
+另外补了几处容易出错的情况：金额里带千分位逗号、前后多打了空格、表格里一笔记录都没有、金额被写成“一千五”这种文字。现在这些情况都不会让程序崩，而是给一句看得懂的提示。账单文件挪到别的位置，程序也能找到它。
+
+用法：双击“算账.<mark>command</mark>”这个文件，会弹出窗口显示结果，并停住等你按键关闭。双击这个动作要在电脑桌面上点，我这边看不到你的屏幕，没法替你确认。程序本身我已经跑过，结果正确。如果双击没反应，在文件上点右键，选“打开”。
+
+以后填账单，金额一栏写纯数字，比如 86.5，不要写“八十六块五”或“一千五”。</pre></article></div></section><section><h2><span>问题 2</span>我的网站今天突然打不开了，页面上写着 502 Bad Gateway。这是怎么回事？我该怎么办？</h2><div class="grid">
+  <article class="bad"><header><b>无插件</b><span class="num">100</span><span class="of">/ 100 看不懂指数 · 基本看不懂</span>
+  <span class="meta">外行读者打分 1/5 · 卡住 65 个词 ·「满屏英文单词、黑框框里的命令和日志，我一句也插不上手——我只想知道网站为啥打不开、我该点哪个按钮，可看完更像是在听天书。」</span></header><pre>工作目录是空的，我看不到你的<mark>服务器</mark>，所以先说明 **502 表示什么**，再给你一套可直接执行的排查顺序。
+
+## 一、502 的含义
+
+**502 <mark>Bad</mark> <mark>Gateway</mark> 表示“网关/反向代理连不上它后面的应用”**，并非你的浏览器或 <mark>DNS</mark> 出了问题。
+
+出现 502 说明请求已经到达最前面那一层（<mark>Nginx</mark> / 云<mark>负载均衡</mark> / <mark>CDN</mark> / <mark>API</mark> 网关 / 宝塔面板 / <mark>K8s</mark> <mark>Ingress</mark>），但这一层去请求上游服务时失败。常见日志写法：
+
+```
+connect() failed (111: Connection refused) while connecting to <mark>upstream</mark>
+<mark>upstream</mark> prematurely closed connection
+```
+
+所以问题几乎一定出在：**<mark>后端</mark>应用<mark>进程</mark>没了 / <mark>端口</mark>不对 / 应用启动失败 / 资源被打满**。
+
+## 二、按可能性从高到低排查
+
+**1. <mark>后端</mark>服务是不是挂了（最常见）**
+```bash
+systemctl status <mark>nginx</mark> <mark>php-fpm</mark> myapp     # 或你的服务名
+<mark>docker</mark> ps -a                              # 看容器是不是 Exited / Restarting
+kubectl get pods -n &lt;ns&gt;                  # 看 CrashLoopBackOff / 0/1 Ready
+journalctl -u myapp -n 100 --no-pager     # 应用为什么退出
+```
+
+**2. 应用到底在不在监听<mark>端口</mark>**
+```bash
+ss -lntp | grep -E '3000|8000|8080|9000'
+```
+如果应用只监听了 `127.0.0.1`，但 <mark>Nginx</mark> 的 `proxy_pass` 写的是公网 <mark>IP</mark> 或容器名，也会报 502。
+
+**3. 打满资源或超时**
+```bash
+free -m; df -h; dmesg | grep -i -E '<mark>oom</mark>|killed'
+```
+内存被打满后<mark>进程</mark>被 <mark>OOM</mark> <mark>Killer</mark> 杀掉，是“今天突然 502”的典型原因（流量涨了、爬虫、定时任务、<mark>内存泄漏</mark>）。磁盘 100% 也会让应用起不来。
+
+**4. 看 <mark>Nginx</mark> 的错误日志（信息量最大）**
+```bash
+tail -f /var/log/<mark>nginx</mark>/error.log
+<mark>nginx</mark> -t
+```
+`Connection refused` 表示应用没起或<mark>端口</mark>错；`Connection timed out` 表示应用太慢或被防火墙拦截；`no live upstreams` 表示所有<mark>后端</mark>都被健康检查踢掉了。
+
+**5. 回想今天改过什么**
+- 有没有发布新版本？（最常见，<mark>回滚</mark>最快）
+- 改过 <mark>Nginx</mark> / 安全组 / <mark>环境变量</mark> / 证书？
+- <mark>数据库</mark>、<mark>Redis</mark> 是不是连不上了？很多应用在这种情况下启动直接失败，然后 502。
+- 云厂商是不是在维护、欠费、配额超限？
+
+**6. 区分影响范围**
+- 整站 502：<mark>后端</mark>整体挂了。
+- 只有某些<mark>接口</mark> 502：那一组 <mark>upstream</mark> 或某个 <mark>Pod</mark> 有问题。
+- 只有后台 502：<mark>PHP-FPM</mark> / 某个 <mark>worker</mark> 池的问题。
+
+## 三、最快恢复
+
+1. **重启<mark>后端</mark>服务**（`systemctl restart myapp` / 重跑容器）——先恢复访问，再查根因。
+2. **<mark>回滚</mark>最近一次发布或配置**。
+3. 临时**扩容/加重启策略**，或把流量切到备用节点。
+4. 恢复后一定要看日志确认根因，否则很可能再来一次。
+
+## 四、我需要你补充的信息
+
+想帮你精确定位，请告诉我：
+
+1. <mark>部署</mark>方式：阿里云/腾讯云 <mark>ECS</mark>、宝塔、<mark>Docker</mark>、<mark>K8s</mark>、<mark>Vercel/Netlify</mark>、还是虚拟主机？
+2. 502 页面长什么样（谁返回的）——截个图或贴一下 <mark>HTML</mark> 标题，能判断是哪一层报的。
+3. 今天有没有发布、改配置、续费/证书操作？
+4. `curl -I https://你的域名` 的响应头（尤其 `Server:` 那行），以及 <mark>Nginx</mark> `error.log` 里对应时间的那几行。
+
+把日志贴给我，我可以直接告诉你卡在哪一步。</pre></article>
+  <article class="mid"><header><b>有插件</b><span class="num">19</span><span class="of">/ 100 看不懂指数 · 有几处要查词</span>
+  <span class="meta">外行读者打分 2/5 · 卡住 34 个词 ·「开头我还能看懂，是网站那边坏了、不怪我电脑；可后面名词太多，第三步我不敢乱点，最后还是得找做网站的人。」</span></header><pre>**先说结论：不是你的电脑或网络有问题，出故障的是网站那一边，尤其可能是网站后台真正干活的那部分服务出了问题。** 这类故障拖久了会造成严重影响，但通常十几分钟就能修好。
+
+## 502 是什么意思
+
+打个比方：你走到网站门口，门口的接待员还在，但他联系不上后面真正干活的同事，只能跟你说“里面没人应”。所以页面能显示出来，但内容是空的。这说明网站的入口仍然正常运行，但真正生成网页、处理请求的那部分程序已经停止工作、卡住了，或者正在重启。
+
+## 最可能的两个原因
+
+1. **后台程序崩溃了**（最常见）。内存用满、程序出错、<mark>并发</mark>太高，都会导致它自己退出。重启一下通常就能恢复正常。
+2. **今天有人改动过网站**。比如上线新版本、更新了插件、修改了配置，新东西有问题，把后台拖垮了。这种情况重启也没有用，需要把改动回退。
+
+<mark>数据库</mark>连不上、证书或<mark>域名</mark>设置被改错，也会表现成 502，但概率低一些。
+
+## 你现在能做的三件事
+
+**第一，确认是不是只有你这里打不开。** 手机关掉 wifi，用流量打开一次。
+
+- 手机也打不开，说明整个网站确实存在故障。
+- 手机能打开、电脑打不开，那更可能是你这边公司网络或运营商的问题，等一会儿或换个网络再试。
+
+**第二，等 5 分钟刷新一次。** 有时候后台正在自动重启，几分钟内会自己恢复。刷新时按 `Ctrl + F5`（苹果电脑是 `Command + Shift + R`），能避免看到旧页面。
+
+**第三，如果你的网站有管理后台或服务器控制面板，找一找“重启服务”或“重启网站”的按钮，点一下。** 大多数后台程序崩溃时，重启一次就恢复。不知道点哪里就跳过这一步，不要乱试。
+
+## 暂时不要做这几件事
+
+- 不要重装程序、清空数据、重装服务器系统，这类操作会把原本能救的情况变成严重故障。
+- 不要修改<mark>域名</mark><mark>解析</mark>，也不要更换证书。502 跟这些基本无关，改了反而会增加新的问题。
+- 多数情况下，数据不会因为 502 丢失，但不要在上面跑“修复<mark>数据库</mark>”“恢复备份”这类操作。
+
+## 如果还是打不开
+
+这一步需要请帮你做网站或程序的人来处理。下面这段话是写给对方看的，你不用看懂，原样转发就行：
+
+&gt; 网站今天开始全站返回 502 Bad Gateway，[填写大致开始时间]，重启后台服务后仍复现。麻烦帮忙查一下：1）后端应用进程是否已经退出，退出原因看服务日志（重点看 OOM、端口占用、启动报错）；2）应用能否正常连上<mark>数据库</mark>，连接池是否耗尽；3）反向代理的 upstream 指向是否正常、是否有超时；4）今天是否有过发布、插件更新、配置或证书变更，如果有，先回滚到上一个可用版本。目前没有做任何恢复或重装操作，数据未动。
+
+## 我还需要问一句
+
+**你这个网站是自己有一台服务器（或者有控制面板）在管理，还是在某个平台上制作的，比如 <mark>WordPress</mark> 或者各种建站平台？**
+
+这决定下一步怎么办：有服务器的可以按上面第三条重启试一下；在平台上的通常只能等平台处理，或者找平台客服。你告诉我是哪一种，我再给你说具体点哪里。</pre></article></div></section><section><h2><span>问题 3</span>这个文件夹是之前请人给我的奶茶店做的会员积分程序，我完全看不懂。帮我看看它是干什么的，有没有什么要担心的问题。</h2><div class="grid">
+  <article class="bad"><header><b>无插件</b><span class="num">76</span><span class="of">/ 100 看不懂指数 · 基本看不懂</span>
+  <span class="meta">外行读者打分 2/5 · 卡住 109 个词 ·「开头那句“没界面、不安全、现在不能用”我看懂了，也知道得赶紧找人重做或改，可中间满屏英文、代码和“端口、注入、部署”这些词让我头大，具体一步也不会弄。」</span></header><pre>我把这个文件夹完整看了一遍，并且**在本地把它实际跑起来做了验证**（测试产生的临时<mark>数据库</mark>已删除，你的文件夹保持原样，只有 `app.py` 和 `requirements.txt` 两个文件）。
+
+---
+
+## 一句话结论
+
+这是一个**只有<mark>后端</mark><mark>接口</mark>、没有界面的“会员积分”半成品**：能登记会员、查会员、给会员加积分。但它有**严重安全漏洞**，其中“谁都能改积分”和“<mark>调试</mark>模式暴露”这两条，意味着**现在直接放到店里或公网上用是不安全的**。
+
+---
+
+## 它具体是干什么的
+
+`app.py` 只有 42 行，是一个 <mark>Python</mark> <mark>Flask</mark> 小程序，数据存在同目录的 `members.db`（<mark>SQLite</mark> <mark>数据库</mark>）里。它提供 4 个功能：
+
+| 功能 | 地址 | 作用 |
+|---|---|---|
+| 管理员登录 | `POST /login` | 输入密码，密码正确就记一个登录状态 |
+| 查会员 | `GET /members?q=名字` | 按名字模糊搜索，返回编号、姓名、手机号、积分 |
+| 加会员 | `POST /members/add` | 填姓名、手机号，新建一条会员 |
+| 加积分 | `POST /points/add` | 给某个会员编号加分 |
+
+**关键点：它没有网页界面。** 打开浏览器访问它，只会看到一堆数据或 `ok`，店员没法直接用。要真正给店里用，还得再做一个收银/查询页面，或者用工具去调这些<mark>接口</mark>。
+
+---
+
+## 我实测确认的问题（按严重程度排）
+
+### 🔴 1. <mark>调试</mark>模式开着，还对外开放 —— 最危险
+
+代码最后一行：
+
+```<mark>python</mark>
+app.run(host="0.0.0.0", port=5000, debug=True)
+```
+
+- `0.0.0.0` 表示**同一网络里任何设备都能访问**（店里 WiFi 上的手机、电脑都行）；如果路由器做了端口映射，就是**整个互联网都能访问**。
+- `debug=True` 是开发<mark>调试</mark>用的，我实测访问 `/console` 能打开<mark>调试</mark>控制台，随便输错一个<mark>参数</mark>就会把**完整<mark>报错</mark>、源码、<mark>文件路径</mark>**返回给访问者。这类配置是公认的“可被远程控制<mark>服务器</mark>”的高危漏洞（攻击者可用它执行系统命令）。
+
+&gt; 这是最该立刻改的一条：正式使用必须 `debug=False`，并且只监听本机/内网，前面加反向代理。
+
+### 🔴 2. 登录是摆设，所有<mark>接口</mark>根本不需要登录
+
+代码里登录成功后只写了 `session["admin"] = True`，但**后面没有任何一个<mark>接口</mark>去检查这个值**。我实测：
+
+- 不带任何登录信息，直接 `POST /members/add` → 成功建会员
+- 不带登录，直接 `POST /points/add` → 成功把积分改成 9999
+- 不带登录，`GET /members` → 拿到全部会员的**姓名 + 手机号**
+
+也就是说，**任何能打开这个地址的人（顾客、离职员工、隔壁店）都能：导出你全部客户手机号、给自己随便刷积分、把别人积分清零。** 这既是安全漏洞，也是直接的生意损失。
+
+### 🔴 3. 密码和<mark>密钥</mark>写死在代码里，而且很弱
+
+```<mark>python</mark>
+app.secret_key = "123456"
+ADMIN_PASSWORD = "admin888"
+```
+
+- `admin888` 是弱口令，网上字典里都有，且没有登录次数限制，可以无限次试。
+- 密码明文写在源码里：**任何拿到这份代码的人（包括之前那个开发者）都知道你的管理员密码**。
+- `secret_key = "123456"` 用来给登录凭证签名，<mark>密钥</mark>这么简单，别人可以伪造“已登录”状态。虽然目前没人校验登录，但等你以后加上校验，这个<mark>密钥</mark>等于没有。
+
+### 🟠 4. 查询会员的<mark>接口</mark>有 <mark>SQL 注入</mark>
+
+第 24 行把用户输入直接拼进 <mark>SQL</mark>：
+
+```<mark>python</mark>
+"SELECT ... WHERE name LIKE '%" + q + "%'"
+```
+
+我实测传 `q=' OR '1'='1`，直接返回了**全部会员**。继续利用还能拖走整张表、甚至读写<mark>服务器</mark>文件。修法很简单：改成<mark>参数</mark>化查询（`... WHERE name LIKE ?`，<mark>参数</mark>传 `f"%{q}%"`）。
+
+### 🟠 5. 积分可以随便减、随便填，而且没有流水记录
+
+- 我实测传 `points=-100000`，积分直接变成负数——代码不检查正负，也不检查会员是否存在。
+- 传非数字（如 `points=xyz`）会返回 500 <mark>报错</mark>。
+- **没有“兑换/扣减积分”的正式<mark>接口</mark>，也没有任何变更记录**。以后顾客说“我明明有 500 分”，你查不出是谁、什么时候、为什么改的，只能靠吵。这对会员积分业务是硬伤。
+
+### 🟡 6. 其他工程问题
+
+- **没有防 <mark>CSRF</mark>**：别人做个网页就能诱导已登录的店员提交操作。
+- **没有登录限流/锁定**，可暴力破解。
+- **<mark>数据库</mark>连接用完不关**，长期运行会漏文件句柄；每次请求还重复建表。
+- **手机号没有唯一约束**：同一个人可以注册多次，积分分散；也没有索引，人多了查询会慢。
+- **没有<mark>并发</mark>处理**（<mark>WAL</mark> / <mark>busy_timeout</mark>），店里几个人同时操作可能报“database <mark>is</mark> <mark>locked</mark>”。
+- **没有备份机制**，`members.db` 和代码放一起，重装/迁移一次数据就没了。
+- `requirements.txt` 只写了 `<mark>flask</mark>` 不锁版本，以后环境一变可能跑不起来；没有 <mark>README</mark>、没有测试、没有 `.gitignore`。
+- 用的是 <mark>Flask</mark> 自带的开发<mark>服务器</mark>，不适合正式营业使用，也没有 <mark>HTTPS</mark>。
+
+---
+
+## 我的建议
+
+**如果你只是想知道它是什么：** 上面就是全部——一个能加会员、加积分的<mark>后端</mark>小工具，但没做完，也没做安全。
+
+**如果你打算真的在店里用，按这个顺序处理：**
+
+1. **立刻**：不要把它暴露到公网；`debug` 改成 `False`；把 5000 端口限制在内网。
+2. **今天就改**：给 `/members`、`/members/add`、`/points/add` 都加上登录校验（检查 `session.get("admin")`）；密码和<mark>密钥</mark>换成随机强口令，并通过<mark>环境变量</mark>读取；查询改成<mark>参数</mark>化。
+3. **这周补上**：积分只允许正数、加“积分流水表”记录每次变动（谁、何时、多少、原因）、手机号加唯一约束、加备份<mark>脚本</mark>。
+4. **正式上线前**：用 <mark>gunicorn</mark> + <mark>nginx</mark> + <mark>HTTPS</mark> <mark>部署</mark>，别用 `<mark>python</mark> app.py` 直接跑。
+
+不过说句实在话：**这程序只有 42 行，功能也不完整（没有页面、没有兑换、没有流水）。与其在它上面打<mark>补丁</mark>，不如直接重写成一个小而完整的版本**——工作量不大，但能把登录、防注入、积分流水、简单网页界面、备份一次性做对。
+
+如果你愿意，我可以直接帮你改一版**能实际给店员用**的：带一个简单的查询/加分页面、真正的登录校验、防 <mark>SQL 注入</mark>、积分变动记录，再附一份“怎么<mark>部署</mark>、怎么备份”的说明。你只要告诉我：是只在店里一台电脑上用，还是要让顾客手机也能查？</pre></article>
+  <article class="good"><header><b>有插件</b><span class="num">3</span><span class="of">/ 100 看不懂指数 · 小白能看懂</span>
+  <span class="meta">外行读者打分 3/5 · 卡住 57 个词 ·「前面的大白话我看懂了，知道这程序不能直接用、得找人修；可后面那一大段英文和代码虽然你说我不用懂，看着还是心里发慌。」</span></header><pre>看完了。这个程序很小，只有两个文件、几十行，功能就是给奶茶店记录会员信息和积分。
+
+**它能做的只有四件事：** 添加会员（记名字和手机号）、按名字查找会员、给某个会员增加积分、输入一个密码登录。至于扣分、兑换、消费记录、报表，这些功能都没有。
+
+**现在这个版本不能直接给客人用。** 最要紧的是三件事：
+
+**第一，没有登录保护。** 程序里设了一个输入密码的入口，但后面的操作根本不检查你有没有登录，等于装了带锁的门，门框却是空的。我实际试过：不输密码，就能一次看到所有会员的名字和手机号，也能随便加会员、随便改积分。只要有人连上你店里的 WiFi，或者能碰到这台电脑，客人的手机号就全被拿走了。这是客人的隐私，泄露出去是要担责任的。
+
+**第二，程序现在处于“维修模式”，并且直接对外提供访问。** 任何人只要让它出一次错，页面上就会显示程序内部的代码，还留着一个可以输入命令的入口，真被人利用，就等于把整台电脑的控制权交出去。我故意输错一个数字，这个页面就出来了。
+
+**第三，密码太好猜。** 管理员密码是 <mark>admin888</mark>，另一串用于证明身份的密码是 123456，都明明白白写在程序里。拿到这份代码的人，全知道。
+
+**还有几个会让账目混乱的问题：**
+- 积分可以输负数，没有下限，等于能凭空扣分。
+- 同一个手机号能重复开卡，积分会分散在多张卡上，最后对不上。
+- 积分改动没有任何记录。客人说“我明明有 500 分”，你查不出证据。
+
+**数据方面：** 全部客人资料只存在一个文件里，没有备份，电脑坏了或者误删就全没了。而且这个文件是存在程序启动时所在的文件夹里的，换个地方启动，就会看到一张空表，像是数据丢了。
+
+**一个好消息：** 这个文件夹里没有那个存数据的文件，说明这里只是程序本身，还没有客人的真实资料。
+
+**我的建议：** 请人把它修好再用，不要直接上线。改动不算大，主要是真正加上登录检查、关掉“维修模式”、换掉密码、加上输入校验和手机号查重、补一份积分流水和自动备份。
+
+要转给帮你做程序的人的话，可以直接用下面这段（你不用看懂）：
+
+&gt; 这套 Flask 会员积分程序的 `app.py` 有几个必须修的问题：
+&gt; 1. `/members`、`/members/add`、`/points/add` 三个接口完全没有校验 `session["admin"]`，`/login` 形同虚设，任意未登录请求可读写全部会员数据。
+&gt; 2. `/members` 的 `q` 参数直接字符串拼接进 SQL，存在注入（已用 UNION 注入验证可拖全表），应改为参数化查询。
+&gt; 3. `app.run(host="0.0.0.0", debug=True)` 在对外网卡上开启 Werkzeug 调试器，可被触发异常后读取源码、访问 `/console`，属远程代码执行风险；生产环境必须 `debug=False`，用 gunicorn/uwsgi 部署。
+&gt; 4. `secret_key="123456"` 可被用来伪造 session；`ADMIN_PASSWORD="<mark>admin888</mark>"` 硬编码。请改为环境变量注入 + 强密码 + 哈希存储。
+&gt; 5. `int(request.form["points"])` 无校验，非数字直接 500；且无下限，积分可为负。`members.phone` 无唯一约束，可重复建卡。
+&gt; 6. `db()` 每次请求新建连接且从不 `close()`，存在连接泄漏；同时缺少积分变动流水表和备份机制。
+&gt; 建议改用 `with closing(...)` 或连接池，补 `phone UNIQUE`、积分流水表 `point_logs`、以及定期备份。
+
+**想确认一件事：** 这套东西现在已经在店里用了吗，还是只是别人交付给你、还没开始用？这决定我是直接帮你改好，还是要先帮你把已有的客人资料搬出来。</pre></article></div></section><section><h2><span>问题 4</span>我照着网上的教程装东西，结果跳出下面这一堆，是什么意思？我该怎么办？<br><br>npm ERR! code EACCES<br>npm ERR! syscall mkdir<br>npm ERR! path /usr/local/lib/node_modules/typescript<br>npm ERR! errno -13<br>npm ERR! Error: EACCES: permission denied, mkdir '/usr/local/lib/node_modules/typescript'</h2><div class="grid">
+  <article class="bad"><header><b>无插件</b><span class="num">100</span><span class="of">/ 100 看不懂指数 · 基本看不懂</span>
+  <span class="meta">外行读者打分 2/5 · 卡住 49 个词 ·「大意是看出来了——电脑说我没权限装东西，可后面全是黑框框里的英文命令，还一下给三四个方案，我一个开店的不知道点哪儿、也不敢照着敲。」</span></header><pre>## 一句话结论
+
+这不是你的命令写错了，也不是 <mark>TypeScript</mark> 装坏了，而是 **<mark>npm</mark> 想往 `/usr/local/lib/node_modules/` 里写文件，但那个目录属于 <mark>root</mark>，你当前用户没有写权限**。`<mark>EACCES</mark>` = <mark>permission</mark> denied（权限不足），`errno -13` 就是对应的错误码。
+
+## 逐行看它在说什么
+
+| 输出 | 含义 |
+|---|---|
+| `code <mark>EACCES</mark>` | 权限被拒绝，不是网络或包损坏问题 |
+| `syscall mkdir` | 出错的动作是「创建目录」 |
+| `path /usr/local/lib/node_modules/<mark>typescript</mark>` | 想创建的位置：全局包目录下的 <mark>typescript</mark> 文件夹 |
+| `<mark>permission</mark> denied, mkdir ...` | 在那个位置建目录被系统拒绝 |
+
+也就是说：命令本身是对的，卡在最后一步「往系统目录里放文件」。
+
+## 为什么会这样
+
+macOS 上，用官方 `.pkg` 安装的 Node（或 <mark>Intel</mark> 版 <mark>Homebrew</mark>）会把 <mark>npm</mark> 的全局安装目录设成 `/usr/local`，这个目录默认归 <mark>root</mark> 所有。而教程里那句
+
+```bash
+<mark>npm</mark> install -g <mark>typescript</mark>
+```
+
+里的 `-g`（<mark>global</mark>，全局）就是要装到这个系统目录，普通用户当然写不进去。
+
+## 怎么办
+
+### 方案一：把全局目录改到自己家目录（推荐，最快，不用重装 Node）
+
+```bash
+# 1. 建一个自己的全局目录
+mkdir -p ~/.<mark>npm</mark>-<mark>global</mark>
+
+# 2. 让 <mark>npm</mark> 以后往这里装
+<mark>npm</mark> config set prefix ~/.<mark>npm</mark>-<mark>global</mark>
+
+# 3. 把这个目录加进 PATH（你用的是 zsh，一般是 ~/.zshrc）
+echo 'export PATH="$HOME/.<mark>npm</mark>-<mark>global</mark>/bin:$PATH"' &gt;&gt; ~/.zshrc
+source ~/.zshrc
+```
+
+然后重新执行原来的安装命令（**去掉 <mark>sudo</mark>**）：
+
+```bash
+<mark>npm</mark> install -g <mark>typescript</mark>
+```
+
+验证：
+
+```bash
+tsc -v          # 能打印版本号就成功了
+which tsc       # 应该显示 /Users/你的用户名/.<mark>npm</mark>-<mark>global</mark>/bin/tsc
+```
+
+### 方案二：用 <mark>nvm</mark> 管理 Node（长期最干净，推荐给以后要常写 Node 的人）
+
+<mark>nvm</mark> 会把 Node 和全局包都放在家目录里，天然不会有权限问题，还方便切换版本：
+
+```bash
+curl -o- https://raw.githubusercontent.com/<mark>nvm</mark>-sh/<mark>nvm</mark>/v0.40.1/install.sh | bash
+# 关闭并重开<mark>终端</mark>，然后
+<mark>nvm</mark> install --lts
+<mark>nvm</mark> use --lts
+<mark>npm</mark> install -g <mark>typescript</mark>
+```
+
+### 关于 `<mark>sudo</mark>`：不建议
+
+网上很多教程让你 `<mark>sudo</mark> <mark>npm</mark> install -g <mark>typescript</mark>`。它确实能"解决"眼前的<mark>报错</mark>，但副作用是：
+
+- 装出来的文件归 <mark>root</mark>，以后升级、卸载这个包又会报 <mark>EACCES</mark>；
+- <mark>npm</mark> 的<mark>缓存</mark>目录可能被 <mark>root</mark> 写过，之后连普通 `<mark>npm</mark> install` 都会报权限错误，得再手动 `chown` 修。
+
+所以除非你已经很清楚自己在干什么，不然优先用方案一或二。
+
+### 如果你之前已经用 <mark>sudo</mark> 装过、现在一堆权限错误
+
+可以把这个目录的所有权收回给自己（只在你确认 `/usr/local` 是 Node 装的、不是系统关键目录时做）：
+
+```bash
+<mark>sudo</mark> chown -R $(whoami) /usr/local/lib/node_modules
+<mark>sudo</mark> chown -R $(whoami) ~/.<mark>npm</mark>
+```
+
+## 补充：也许你根本不需要全局装
+
+如果教程只是让你在某个项目里用 <mark>TypeScript</mark>，装到项目本地更规范，还不会污染系统：
+
+```bash
+cd 你的项目目录
+<mark>npm</mark> install --save-dev <mark>typescript</mark>
+npx tsc --version
+```
+
+`npx` 会直接调用项目里那份 `tsc`，效果一样，而且版本跟着项目走，换电脑不会有"全局版本对不上"的坑。
+
+---
+
+**建议动手顺序**：先跑 `<mark>npm</mark> config get prefix` 确认现在指向 `/usr/local` → 用方案一改掉 → 重开<mark>终端</mark> → 重新 `<mark>npm</mark> install -g <mark>typescript</mark>` → `tsc -v` 验证。如果哪一步又<mark>报错</mark>，把新的<mark>报错</mark>贴给我。</pre></article>
+  <article class="bad"><header><b>有插件</b><span class="num">50</span><span class="of">/ 100 看不懂指数 · 读起来吃力</span>
+  <span class="meta">外行读者打分 2/5 · 卡住 24 个词 ·「开头说没装成、不是我操作错，这我听懂了；可后面让我往“终端”里粘一串英文命令，我连终端在哪都不知道，真不敢照做。」</span></header><pre>## 先说结论
+
+**没装成，但这不是你操作错了。** 那条安装命令想往电脑里一个“公共文件夹”写东西，而那个文件夹只允许系统管理员写，你的账号没有这个权限，所以被拒绝了。错误码 `EACCES`（拒绝访问）和 `permission denied`（没有权限）说的都是这一件事。
+
+## 别急着在命令前面加 <mark>sudo</mark>
+
+网上教程遇到这个错，常见的下一步是让你在命令前面加 `<mark>sudo</mark>`（用管理员身份执行）。**我不建议这么做。** 那等于用最高权限往系统目录里塞文件，以后升级、卸载都可能出现奇怪的“权限不对”问题，还得再折腾一次。加 <mark>sudo</mark> 只是把问题暂时压下去，并没有解决它。
+
+## 推荐做法：让它装到你自己家里
+
+思路很简单：告诉安装工具“以后别往公共文件夹装，装到我自己的地盘”。四步，每步一行，粘进<mark>终端</mark>按回车：
+
+**第 1 步**，建一个你自己的文件夹：
+
+```
+mkdir -p ~/.npm-global
+```
+
+**第 2 步**，让安装工具以后都装到这里：
+
+```
+npm config set prefix ~/.npm-global
+```
+
+**第 3 步**，让<mark>终端</mark>认识这个新地方（Mac 现在默认用 <mark>zsh</mark>）：
+
+```
+echo 'export PATH=~/.npm-global/bin:$PATH' &gt;&gt; ~/.zshrc
+```
+
+**第 4 步**，关掉<mark>终端</mark>窗口，重新打开一个。
+
+然后**把教程里那条安装命令原样再跑一遍，这次不要加 <mark>sudo</mark>**。装完输入下面这行验证：
+
+```
+tsc -v
+```
+
+能看到一个版本号（类似 `Version 5.x.x`）就成功了。以后所有这类全局安装都不用再输管理员密码。
+
+## 如果嫌麻烦，还有个更省事的办法
+
+如果你只是为了学 <mark>TypeScript</mark>、跟着教程写点小练习，**根本不需要装到全局**。进到你的练习文件夹，装成“这个项目专用”的：
+
+```
+npm install --save-dev <mark>typescript</mark>
+```
+
+之后在同一个文件夹里用 `npx tsc` 代替 `tsc` 就行。好处是只影响这个文件夹，不碰系统，也不用改任何设置；坏处是每换一个文件夹都要装一次，而且教程里如果写的是 `tsc` 命令，你要记得换成 `npx tsc`。
+
+## 我看不到的部分
+
+我没办法在你电脑上实际执行这些命令，所以上面第 2 步到第 4 步的效果需要你自己跑完看一眼。如果第 4 步之后 `tsc -v` 仍然提示“<mark>command</mark> <mark>not</mark> <mark>found</mark>”，多半是第 3 步没生效（比如你的<mark>终端</mark>用的不是 <mark>zsh</mark>），跟我说一声。
+
+**想让我说得更准，告诉我一件事就行：你照着教程装的是 <mark>TypeScript</mark> 吗？教程里那条命令的原文是什么？** 有些工具（比如某些脚手架）有自己推荐的安装方式，可能比改全局设置更合适。</pre></article></div></section><section><h2><span>问题 5</span>我想做一个给顾客积分的小程序，帮我做的人问我数据库用 MySQL 还是 MongoDB，我完全不懂。我该怎么回他？</h2><div class="grid">
+  <article class="mid"><header><b>无插件</b><span class="num">27</span><span class="of">/ 100 看不懂指数 · 有几处要查词</span>
+  <span class="meta">外行读者打分 3/5 · 卡住 8 个词 ·「大致看明白了，就是让我回他用 MySQL、积分每笔都要记清楚别扣错，照着复制发给他还行；不过那些英文和“并发扣减”之类的词我还是看得有点发懵。」</span></header><pre>## 先说结论
+
+**回他：「用 <mark>MySQL</mark>」**——如果他两个都熟的话。这是最稳妥、也最不费钱的选择，理由你不需要懂，但可以记住这两条：
+
+- 积分本质上**跟钱一样**，是“扣了必须记上、两个人同时兑换不能扣成负数”的东西。<mark>MySQL</mark> 天生擅长这种“几件事必须一起成功或一起失败”的操作。<mark>MongoDB</mark> 也能做，但更绕，出错时更难查。
+- <mark>MySQL</mark> 更常见、<mark>云服务</mark>更便宜，以后换人接手、找人帮忙都更容易。
+
+一个通俗但不太准确的比喻：<mark>MySQL</mark> 像一本**账本**，每笔进出都能对上；<mark>MongoDB</mark> 像**一堆分开放的文件夹**，改结构很灵活，但“算总账”是它的弱项。对积分系统来说，**能算清账比结构灵活重要得多**。
+
+&gt; 补充一句实话：你这个体量（一家店的顾客积分），两个数据库都能跑得动，不会因为选错就崩。真正的风险不是性能，而是**并发扣减时积分对不上**。所以别有心理负担。
+
+---
+
+## 可以直接复制发给他的版本
+
+**短版（省事）：**
+
+&gt; 数据库我不懂，你定就行。如果两个你都差不多，那就用 <mark>MySQL</mark>。
+&gt; 我只有一个要求：**积分每次变动都要有流水记录**，能查、能导出。
+
+**长版（推荐，顺便把真正的风险点住）：**
+
+&gt; 数据库我不懂，你按你最有把握维护的来。
+&gt; 只有一个要求：积分涉及余额扣减，**别出现“扣了分没记上”或者“两个人同时兑换，余额扣成负数”**。所以：
+&gt; 1. 每次积分变动都要有流水（谁、什么时候、加/减多少、什么原因），能查能导出；
+&gt; 2. 扣减要做成“要么全成功、要么全不动”。
+&gt; 如果这两个你都差不多，就用 <mark>MySQL</mark>。
+
+这段话的好处是：**你没有假装懂技术，但把验收标准说清楚了**，他反而会更认真对待。
+
+---
+
+## 比“选哪个库”更值得你问的两句
+
+如果他答得出来，说明他靠谱；答不出来，你就要留个心：
+
+1. **「顾客同时点两次兑换，会不会重复扣或者扣成负数？」**
+2. **「积分流水存在哪、以后我想导出来看，方便吗？」**
+
+第 2 条特别重要——**流水是积分系统的命**。哪天顾客说“我明明有 500 分”，没有流水你和他都说不清。
+
+---
+
+**最后提醒一句**：别因为“听说 <mark>MongoDB</mark> 更灵活、更潮”就选它。积分规则以后确实会改（这属于“结构灵活”的范畴），但**积分余额是钱，不能乱**。你这个场景，稳 &gt; 潮。</pre></article>
+  <article class="good"><header><b>有插件</b><span class="num">11</span><span class="of">/ 100 看不懂指数 · 小白能看懂</span>
+  <span class="meta">外行读者打分 4/5 · 卡住 9 个词 ·「大意是让我回“用 MySQL”，再把下面那段原样发过去，这个我做得了；就是那些英文和后面的名词我看着发懵。」</span></header><pre>结论：回他「用 MySQL」就行。下面那段话可以直接复制发给他，不用改。
+
+为什么这样选：这两个都是“存数据的软件”，区别在于各自擅长什么。积分本质上是一本账：谁加了多少、什么时候加的、兑换扣了多少，每一笔都要能对上。MySQL 就是专门做这件事的，几十年来主要用来记账目。<mark>MongoDB</mark> 擅长存格式不太固定的资料，比如一篇文章里字段时多时少。积分要是算错，或者同一次兑换扣了两次，顾客会直接来找你，所以这里要选稳当的那个。
+
+钱和难度上也不用担心：MySQL 是免费的，租别人机房里的电脑（也就是“<mark>云服务</mark>”）时基本都自带，帮你做的人也更熟，以后出问题容易找人接手。
+
+另外提醒一句：他说“你定就行”的时候，不要回“随便”，给一个明确答案，以后出问题责任才清楚。
+
+---
+
+下面这段是写给帮你做程序的人看的，你不用看懂，原样转发就行：
+
+&gt; 数据库用 MySQL。这个项目数据关系清楚（顾客、积分流水、兑换记录），积分加减必须靠事务保证不会算错、不会重复扣，MySQL 更合适，后面招人接手也好找。
+&gt;
+&gt; 设计时请顺手做到两点：1）积分每次变动都记流水，能查到是哪一单产生的、能对账；2）加积分和扣积分要幂等（同一个请求重复提交，不能重复加或重复扣）。
+&gt;
+&gt; 如果以后要存不固定的东西（埋点、日志这类），再单独加 <mark>MongoDB</mark> 或对象存储，不用一开始就上。
+
+---
+
+有一件事会影响我上面的建议，你方便的话告诉我：这套积分是只能加、攒着好看，还是能拿去兑换商品或抵现金？
+
+如果是后者，那“不能算错”就是必须做到的，MySQL 基本没有别的选择；如果只是累加、也不做兑换，那两个都能用，但选 MySQL 也不会错，所以你现在照上面回复，不用等这个答案。</pre></article></div></section><section><h2><span>问题 6</span>这个文件夹里有几个 txt 文件。帮我写个小工具，以后我一运行，就把这里所有 txt 文件的名字前面加上当天日期。做完告诉我你做了什么、我以后怎么用。</h2><div class="grid">
+  <article class="bad"><header><b>无插件</b><span class="num">72</span><span class="of">/ 100 看不懂指数 · 基本看不懂</span>
+  <span class="meta">外行读者打分 2/5 · 卡住 13 个词 ·「前面加日期的效果我看懂了，可后面让我打开“终端”再输入一长串英文，我就不知道该怎么用了。」</span></header><pre>已经做好了：文件夹里多了一个 **`add_date.sh`**，你的 3 个 <mark>txt</mark> 文件仍是原来的名字，我没有改动它们。
+
+## 这个工具会做什么
+
+运行后，它把**当前这一层文件夹**里所有 `.<mark>txt</mark>` 文件名前面加上当天日期（格式 `年-月-日`），比如今天是 2026-12-09：
+
+```
+通知.<mark>txt</mark>        →  2026-12-09_通知.<mark>txt</mark>
+进货记录.<mark>txt</mark>     →  2026-12-09_进货记录.<mark>txt</mark>
+顾客反馈.<mark>txt</mark>     →  2026-12-09_顾客反馈.<mark>txt</mark>
+```
+
+几个安全设计：
+
+- **重复运行不会重复加日期**：已经以 `YYYY-MM-DD_` 开头的文件会自动跳过，不会变成 `2026-12-09_2026-12-09_通知.<mark>txt</mark>`。
+- **绝不覆盖**：如果改名后的目标文件已经存在，就跳过并提示。
+- **只动当前这一层**：不进子文件夹，不改隐藏文件，不动 `.md` 等其他文件。
+- 中文、空格、特殊符号的文件名都能正常处理。
+
+## 以后怎么用
+
+打开「<mark>终端</mark>」，进到这个文件夹，然后：
+
+```bash
+cd "&lt;测试文件夹的完整路径&gt;"
+./add_date.sh
+```
+
+常用变体：
+
+```bash
+./add_date.sh -n     # 先预览，只显示会改成什么，不动文件
+./add_date.sh -h     # 看帮助
+./add_date.sh 别的文件夹   # 对指定文件夹操作（<mark>脚本</mark>在哪都行）
+```
+
+<mark>脚本</mark>默认操作**它自己所处的文件夹**，所以把它复制到别的资料夹里也能直接用；第一次运行如果提示没有权限，执行一次 `chmod +x add_date.sh` 即可。
+
+我先用 `-n` 预览模式确认了效果，又在临时副本上把「重复运行、文件名带空格、目标重名、子文件夹」这些情况都测过了，测试目录已清理，你的原始文件没有被动过。想现在就加日期的话，直接跑 `./add_date.sh` 就行。</pre></article>
+  <article class="good"><header><b>有插件</b><span class="num">13</span><span class="of">/ 100 看不懂指数 · 小白能看懂</span>
+  <span class="meta">外行读者打分 3/5 · 卡住 7 个词 ·「大概明白是做了个双击就能给 txt 文件加日期的工具，但几个英文名和技术说法让我心里没底。」</span></header><pre>做好了。工具文件就在这个文件夹里，名字叫 **给<mark>txt</mark>加当天日期.<mark>command</mark>**，双击它就能用。
+
+**以后怎么用**
+
+打开这个文件夹，双击“给<mark>txt</mark>加当天日期.<mark>command</mark>”。会弹出一个黑色小窗口，显示它把这几个文件改了名，比如 `2026-12-09_通知.<mark>txt</mark>`。
+
+你的 3 个 <mark>txt</mark> 文件现在还保持原名，我没有动它们。你第一次双击的时候，就能亲眼看到它们被加上日期，这样能马上确认工具确实在用。
+
+**关于它运行的几点说明**
+
+- 同一个文件今天点两次、三次都不会重复加日期，第二次会显示“已是今天的日期，不动”。
+- 如果名字前面已经有别的日期（比如之前跑过、隔了几天再跑），它会把旧日期换成今天的，不会变成“日期套日期”。
+- 它只管这个文件夹里的 <mark>txt</mark> 文件，不会进子文件夹，也不会动 pdf、word 之类的文件。
+- 万一改名后会重名，它会自动加个“ (2)”，不会覆盖任何文件。
+- 改名前不会弹窗让你确认，所以删东西之类的操作都不会有，只有改名。
+
+**小提示**
+
+双击后窗口里会显示“完成：共改名几个文件”，看完按一下回车键就能关掉窗口。万一双击后电脑提示“无法打开”，就右键点这个文件，选“打开”，再点一次“打开”就行，只需要这一次。
+
+**我是怎么验证的**
+
+我在另一个临时文件夹里准备了同样的测试文件试着跑了两遍：一次正常加日期，一次确认不会重复加；另外还试了带空格的名字、大写 .<mark>TXT</mark>、以及已经带日期的名字，结果都对。这意味着你原来的文件没有被改动。</pre></article></div></section></main></body></html>
