@@ -37,11 +37,11 @@ Only the words written to you change. Code, commands and file contents are untou
 Requires dsh `>=0.2.1-rc.2 <0.3.0`.
 
 ```bash
-dsh plugin --profile web add dsh-xiaobai        # web
-dsh plugin --profile desktop add dsh-xiaobai    # desktop
+dsh plugin --profile web add github:StriveCode/dsh-xiaobai        # web
+dsh plugin --profile desktop add github:StriveCode/dsh-xiaobai    # desktop
 ```
 
-Restart dsh afterwards. The package is plain JavaScript with zero dependencies, so a source checkout installs without a build step.
+Restart dsh afterwards. It installs straight from this repository: plain JavaScript, zero dependencies, no build step and no build-approval prompt. It is not on npm.
 
 ## Configure
 
@@ -62,15 +62,15 @@ Optional. Add to `~/.dsh/profiles/<profile>/cordis.patch.yml`:
 Rule-based, no model call. It counts unexplained jargon from a table of 100+ terms, unexplained English words and identifiers, code shown to the reader, and sentences over 60 characters, then scales by text length. 15 or below reads as plain; above 70 is unreadable to a lay person.
 
 ```bash
-npx dsh-xiaobai check report.md
-npx dsh-xiaobai check report.md --max 15   # exit 1 above the threshold
+npx github:StriveCode/dsh-xiaobai check report.md
+npx github:StriveCode/dsh-xiaobai check report.md --max 15   # exit 1 above the threshold
 ```
 
 Blockquotes are skipped: they hold text meant to be forwarded to someone else. Limits: it measures how many words block the reader, not whether the explanation is correct or complete. It only understands Chinese prose; do not use it on English text. The jargon table covers software and AI terms only. Chinese has no word boundaries, so a few everyday words are deliberately left out to avoid false positives.
 
 ## Verified and not verified
 
-Verified on dsh `0.2.2-rc.5`: installs and boots from a source checkout and from a packed tarball; the section reaches the assembled system prompt; the skill and tool are visible to the model; every config field takes effect and an invalid config fails the load with a readable message. Real conversations: the six-question comparison above, `/xiaobai` by slash command and by plain request, `selfCheck`, an English question (answered in English under the same rules), and a developer asking for technical detail (still gets it). 24 automated tests pass.
+Verified on dsh `0.2.2-rc.5`: installs and boots from this GitHub repository, a source checkout and a packed tarball; the section reaches the assembled system prompt; the skill and tool are visible to the model; every config field takes effect and an invalid config fails the load with a readable message. Real conversations: the six-question comparison above, `/xiaobai` by slash command and by plain request, `selfCheck`, an English question (answered in English under the same rules), and a developer asking for technical detail (still gets it). 24 automated tests pass.
 
 Not verified: the desktop app, other dsh versions, and average effect on a large sample.
 

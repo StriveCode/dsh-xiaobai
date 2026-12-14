@@ -48,25 +48,20 @@ AI 干完活，汇报里全是"重构""鉴权""接口""分支"，后面再跟一
 
 需要 dsh `0.2.1-rc.2` 及以上、`0.3.0` 以下。
 
-**在插件页面安装（推荐）**
-
-1. 侧栏打开「插件」，点「添加插件」。
-2. 包名填 `dsh-xiaobai`，点安装。
-3. 装完点「立即启用」。
-
 **用命令行安装**
 
 ```bash
-dsh plugin --profile web add dsh-xiaobai        # 网页版
-dsh plugin --profile desktop add dsh-xiaobai    # 桌面版
+dsh plugin --profile web add github:StriveCode/dsh-xiaobai        # 网页版
+dsh plugin --profile desktop add github:StriveCode/dsh-xiaobai    # 桌面版
 ```
 
-装完重启 dsh。插件是纯 JavaScript、没有任何依赖，从源码安装也不需要编译：
+装完重启 dsh。插件直接从这个 GitHub 仓库安装，是纯 JavaScript、没有任何依赖，不需要编译，也不会弹出"是否允许构建"的确认。
 
-```bash
-git clone https://github.com/StriveCode/dsh-xiaobai.git
-dsh plugin --profile web add ./dsh-xiaobai
-```
+**在插件页面安装**
+
+1. 侧栏打开「插件」，点「添加插件」。
+2. 填 `github:StriveCode/dsh-xiaobai`，点安装。
+3. 装完点「立即启用」。
 
 卸载：`dsh plugin --profile web remove dsh-xiaobai`。
 
@@ -100,9 +95,9 @@ dsh plugin --profile web add ./dsh-xiaobai
 不装 dsh 也能单独用：
 
 ```bash
-npx dsh-xiaobai check 汇报.md
-pbpaste | npx dsh-xiaobai check -             # 检查剪贴板里的内容（macOS）
-npx dsh-xiaobai check 汇报.md --max 15        # 超过 15 分就算失败，可以放进自动检查
+npx github:StriveCode/dsh-xiaobai check 汇报.md
+pbpaste | npx github:StriveCode/dsh-xiaobai check -             # 检查剪贴板里的内容（macOS）
+npx github:StriveCode/dsh-xiaobai check 汇报.md --max 15        # 超过 15 分就算失败，可以放进自动检查
 ```
 
 ```
@@ -139,10 +134,10 @@ npx dsh-xiaobai check 汇报.md --max 15        # 超过 15 分就算失败，�
 
 ## 验证过什么
 
-- 在 dsh `0.2.2-rc.5` 上，从源码目录和打好的安装包两种方式都能装上、启动；说话要求确实进了系统提示词；`/xiaobai` 和 `xiaobai_check` 对模型可见；四个设置项都生效，写错时启动报错。
+- 在 dsh `0.2.2-rc.5` 上，从 GitHub 仓库、源码目录和打好的安装包三种方式都能装上、启动；说话要求确实进了系统提示词；`/xiaobai` 和 `xiaobai_check` 对模型可见；四个设置项都生效，写错时启动报错。
 - 真实对话实测：上面的 6 题对比；`/xiaobai` 重讲（斜杠命令和直接说"说人话"两种触发都试过）；`selfCheck` 自查；用英文提问（会用英文、按同样的要求回答）；开发者明确要技术细节（会照常给代码和细节）。
 - 24 个自动测试。
-- 没验证过：桌面版；dsh `0.2.2-rc.5` 以外的版本；大样本下的平均效果。
+- 没验证过：桌面版；插件页面里的「添加插件」入口（命令行安装验证过）；dsh `0.2.2-rc.5` 以外的版本；大样本下的平均效果。
 
 ## 参与
 
