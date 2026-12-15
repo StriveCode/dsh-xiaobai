@@ -1,14 +1,22 @@
+![小白模式 · 让 AI 说句大白话](https://raw.githubusercontent.com/StriveCode/dsh-xiaobai/main/assets/cover.png)
+
+[![npm](https://img.shields.io/npm/v/dsh-xiaobai)](https://www.npmjs.com/package/dsh-xiaobai)
+[![npm downloads per month](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.npmjs.org%2F-%2Fv1%2Fsearch%3Ftext%3Dmaintainer%253Ajaviansun%2520keywords%253A%25E5%25A4%25A7%25E7%2599%25BD%25E8%25AF%259D%2520dsh-xiaobai%26size%3D1&query=%24.objects%5B0%5D.downloads.monthly&label=npm%2Fmonth&color=167699)](https://www.npmjs.com/package/dsh-xiaobai?activeTab=versions)
+[![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com/zh/p/StriveCode/dsh-xiaobai/)
+
+[English](README.en.md) · [安装](#安装) · [实测记录](docs/field-test/README.md) · [30 秒演示 · MP4](https://raw.githubusercontent.com/StriveCode/dsh-xiaobai/main/assets/demo.mp4)
+
 # 小白模式 · dsh-xiaobai
 
-**让 AI 把话说到你听得懂为止。** [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（dsh）插件。
+**让 AI 先说事情办成了没有，再说你还要做什么。** 这是一个由社区独立维护的 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 插件。
 
-[English](README.en.md)
+比如，算账程序修好了，AI 说「`csv.DictReader` 不认类型」。换成小白模式，它会解释「账单表格里的钱，程序读进来时仍然是文字」，还会告诉你账单有没有改动。上一条回复没看懂，直接输入 `/xiaobai` 就能让它再讲一遍。
 
-AI 干完活，汇报里全是"重构""鉴权""接口""分支"，后面再跟一串要在黑窗口里敲的命令。写代码的人看得懂，其他人看不懂，也就没法判断它到底干得对不对、自己下一步该做什么。
+![算账程序报错，同题两份回答的看不懂指数为 100 和 3](https://raw.githubusercontent.com/StriveCode/dsh-xiaobai/main/assets/market/01.png)
 
-装上小白模式以后，AI 会先说办成了没有，再说对你有什么影响、你要不要做什么；行话要么不用，要么当场解释；需要你动手的地方，尽量做成双击就能用。
+[看看哪些词挡住了读者](https://raw.githubusercontent.com/StriveCode/dsh-xiaobai/main/assets/market/02.png) · [试读 /xiaobai 的重讲示例](https://raw.githubusercontent.com/StriveCode/dsh-xiaobai/main/assets/market/03.png) · [更多回答对比](docs/demo.png)
 
-![同一个问题，装插件前后的回答](docs/demo.png)
+<sub>图中节选自第 1 题的两份回答，分数按全文计算。npm/month 统计包的月下载量，实际使用人数和调用次数无法从中推算。</sub>
 
 ## 实测结果
 
@@ -17,10 +25,10 @@ AI 干完活，汇报里全是"重构""鉴权""接口""分支"，后面再跟一
 | | 没装插件 | 装了小白模式 |
 |---|---|---|
 | 看不懂指数（0–100，越低越好懂） | 79 | 17 |
-| 外行读者打的好懂程度（1–5） | 1.9 | 3.2 |
-| 外行读者每个回答里卡住的词 | 42 个 | 20 个 |
+| 模拟读者打的好懂程度（1–5） | 1.9 | 3.2 |
+| 模拟读者每个回答里卡住的词 | 42 个 | 20 个 |
 
-"外行读者"是让同一个模型扮演一位不懂技术的店主来读回答。样本很小（每边 12 个回答），这些数字只说明方向。全部问题、两边回答的原文和打分在 [docs/field-test](docs/field-test/)，用浏览器打开其中的 `index.html` 可以并排看。
+"外行读者"是让同一个模型扮演一位不懂技术的店主来读回答。样本很小（每边 12 个回答），这些数字只说明方向。全部问题、两边回答的原文和打分在 [docs/field-test](https://github.com/StriveCode/dsh-xiaobai/tree/main/docs/field-test)，用浏览器打开其中的 `index.html` 可以并排看。
 
 没有变化的地方也要说：你问的本来就不是技术问题时（比如"理发店预约用现成工具还是找人做"），模型不装插件也说得很直白，装不装没有区别。
 
@@ -36,7 +44,7 @@ AI 干完活，汇报里全是"重构""鉴权""接口""分支"，后面再跟一
 
 ### 它具体要求 AI 做到什么
 
-写进系统提示词的是 14 条要求，分三组，全文在 [lib/rules.js](lib/rules.js)：
+写进系统提示词的是 14 条要求，分三组，全文在 [lib/rules.js](https://github.com/StriveCode/dsh-xiaobai/blob/main/lib/rules.js)：
 
 - **话怎么说**：先说结果；说你能感受到的变化；行话加括号解释；不贴文件路径、代码和报错原文；短句；比方最多一个。
 - **需要你动手时**：能替你做的自己做完；给你做的工具要双击就能用；必须你亲手操作的，一次只讲一步；要懂技术的人才能做的，写一段可以原样转发给对方的话。
@@ -51,16 +59,18 @@ AI 干完活，汇报里全是"重构""鉴权""接口""分支"，后面再跟一
 **用命令行安装**
 
 ```bash
-dsh plugin --profile web add github:StriveCode/dsh-xiaobai        # 网页版
-dsh plugin --profile desktop add github:StriveCode/dsh-xiaobai    # 桌面版
+dsh plugin --profile web add dsh-xiaobai        # 网页版
+dsh plugin --profile desktop add dsh-xiaobai    # 桌面版
 ```
 
-装完重启 dsh。插件直接从这个 GitHub 仓库安装，是纯 JavaScript、没有任何依赖，不需要编译，也不会弹出"是否允许构建"的确认。
+根据你使用的版本选一条命令，装完重启 dsh。插件使用纯 JavaScript，没有外部依赖，无需编译。
+
+要从 GitHub 安装源码，可以把上面命令中的包名换成 `github:StriveCode/dsh-xiaobai`。
 
 **在插件页面安装**
 
 1. 侧栏打开「插件」，点「添加插件」。
-2. 填 `github:StriveCode/dsh-xiaobai`，点安装。
+2. 填 `dsh-xiaobai`，点安装。
 3. 装完点「立即启用」。
 
 卸载：`dsh plugin --profile web remove dsh-xiaobai`。
@@ -95,9 +105,9 @@ dsh plugin --profile desktop add github:StriveCode/dsh-xiaobai    # 桌面版
 不装 dsh 也能单独用：
 
 ```bash
-npx github:StriveCode/dsh-xiaobai check 汇报.md
-pbpaste | npx github:StriveCode/dsh-xiaobai check -             # 检查剪贴板里的内容（macOS）
-npx github:StriveCode/dsh-xiaobai check 汇报.md --max 15        # 超过 15 分就算失败，可以放进自动检查
+npx dsh-xiaobai check 汇报.md
+pbpaste | npx dsh-xiaobai check -             # 检查剪贴板里的内容（macOS）
+npx dsh-xiaobai check 汇报.md --max 15        # 超过 15 分就算失败，可以放进自动检查
 ```
 
 ```
@@ -141,9 +151,11 @@ npx github:StriveCode/dsh-xiaobai check 汇报.md --max 15        # 超过 15 �
 
 ## 参与
 
-最有用的贡献是往行话表（[lib/glossary.js](lib/glossary.js)）里加词：一个行话，加一句不含行话的大白话说法。测试会检查你写的说法里有没有夹带别的行话。
+如果这次解释帮你读懂了 AI 的回复，欢迎在 [GitHub 仓库](https://github.com/StriveCode/dsh-xiaobai) 右上角点 **Star**，下次就能从收藏里找到它。
 
-想改说话要求（[lib/rules.js](lib/rules.js)），请先像 [docs/field-test](docs/field-test/) 那样跑一遍对比，拿结果说话。
+最有用的贡献是往行话表（[lib/glossary.js](https://github.com/StriveCode/dsh-xiaobai/blob/main/lib/glossary.js)）里加词：一个行话，加一句不含行话的大白话说法。测试会检查你写的说法里有没有夹带别的行话。
+
+想改说话要求（[lib/rules.js](https://github.com/StriveCode/dsh-xiaobai/blob/main/lib/rules.js)），请先像 [docs/field-test](https://github.com/StriveCode/dsh-xiaobai/tree/main/docs/field-test) 那样跑一遍对比，拿结果说话。
 
 ```bash
 npm test
